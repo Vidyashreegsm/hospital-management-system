@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Edit Doctor</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+<div class="top-nav">
+    <a href="/dashboard">🏠 Dashboard</a>
+</div>
+<div class="doctor-box">
+
+    <h1>Edit Doctor</h1>
+
+    <form method="POST">
+
+        <input
+        type="text"
+        name="name"
+        value="{{ doctor.name }}"
+        required>
+
+        <input
+        type="text"
+        name="specialization"
+        value="{{ doctor.specialization }}"
+        required>
+
+        <input
+        type="text"
+        name="phone"
+        value="{{ doctor.phone }}"
+        required>
+
+        <button type="submit">
+            Update Doctor
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

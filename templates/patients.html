@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<h2 class="mb-4">👤 Patient Management</h2>
+
+<div class="d-flex justify-content-between mb-3">
+
+<a href="/add_patient" class="btn btn-success">
+➕ Add Patient
+</a>
+
+<form action="/search_patient" method="GET" class="d-flex">
+
+<input
+type="text"
+name="keyword"
+class="form-control me-2"
+placeholder="Search patient">
+
+<button class="btn btn-primary">
+🔍 Search
+</button>
+
+</form>
+
+</div>
+
+<table class="table table-bordered table-hover table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Phone</th>
+<th>Disease</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for patient in patients %}
+
+<tr>
+
+<td>{{ patient.patient_id }}</td>
+<td>{{ patient.name }}</td>
+<td>{{ patient.age }}</td>
+<td>{{ patient.gender }}</td>
+<td>{{ patient.phone }}</td>
+<td>{{ patient.disease }}</td>
+
+<td>
+
+<a href="/edit_patient/{{ patient.patient_id }}"
+class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="/delete_patient/{{ patient.patient_id }}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete this patient?')">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
